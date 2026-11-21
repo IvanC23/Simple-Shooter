@@ -18,3 +18,6 @@ MonoBehaviour:
   HitVFXPrefab: {fileID: 1813079227705089200, guid: ce3a0403d6303fa419a7894f173914a9, type: 3}
   IsAutomatic: 0
   CanZoom: 1
+  ZoomAmount: 10
+  RotationSpeed: 0.3
+  MagazineSize: 8

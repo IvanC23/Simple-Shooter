@@ -1,30 +1,57 @@
 using UnityEngine;
 using StarterAssets;
+using Unity.Cinemachine;
+using TMPro;
 public class ActiveWeapon : MonoBehaviour
 {
-    [SerializeField] private WeaponSO weaponSO;
+    [SerializeField] private WeaponSO startingWeapon;
+    [SerializeField] private CinemachineCamera playerFollowCamera;
+    [SerializeField] private GameObject zoomVignette;
+    [SerializeField] private TMP_Text ammoText;
     private Animator animator;
     StarterAssetsInputs starterAssetsInputs;
+    FirstPersonController firstPersonController;
+
     Weapon currentWeapon;
+    WeaponSO currentWeaponSO;
 
     const string SHOOT_STRING = "Shoot";
     float timeSinceLastShot = 0f;
+    float defaultFOV;
+    float defaultRotationSpeed;
+    int currentAmmo = 0;
 
     void Awake()
     {
         starterAssetsInputs = GetComponentInParent<StarterAssetsInputs>();
+        firstPersonController = GetComponentInParent<FirstPersonController>();
         animator = GetComponent<Animator>();
+        defaultFOV = playerFollowCamera.Lens.FieldOfView;
+        defaultRotationSpeed = firstPersonController.RotationSpeed;
     }
 
     void Start()
     {
-        currentWeapon = GetComponentInChildren<Weapon>();
+        SwitchWeapon(startingWeapon);
+        AdjustAmmo(currentWeaponSO.MagazineSize);
     }
 
     void Update()
     {
         HandleShoot();
         HandleZoom();
+    }
+
+    public void AdjustAmmo(int amount)
+    {
+        currentAmmo += amount;
+
+        if(currentAmmo > currentWeaponSO.MagazineSize)
+        {
+            currentAmmo = currentWeaponSO.MagazineSize;
+        }
+
+        ammoText.text = currentAmmo.ToString("D2");
     }
 
     public void SwitchWeapon(WeaponSO newWeaponSO)
@@ -37,7 +64,8 @@ public class ActiveWeapon : MonoBehaviour
         Weapon newWeapon = Instantiate(newWeaponSO.WeaponPrefab, transform).GetComponent<Weapon>();
 
         currentWeapon = newWeapon;
-        weaponSO = newWeaponSO;
+        currentWeaponSO = newWeaponSO;
+        AdjustAmmo(currentWeaponSO.MagazineSize);
     }
 
     private void HandleShoot()
@@ -48,14 +76,15 @@ public class ActiveWeapon : MonoBehaviour
         if (!starterAssetsInputs.shoot)
             return;
 
-        if (timeSinceLastShot >= weaponSO.FireRate)
+        if (timeSinceLastShot >= currentWeaponSO.FireRate && currentAmmo > 0)
         {
-            currentWeapon.Shoot(weaponSO);
+            currentWeapon.Shoot(currentWeaponSO);
             animator.Play(SHOOT_STRING, 0, 0f);
             timeSinceLastShot = 0f;
+            AdjustAmmo(-1);
         }
 
-        if (!weaponSO.IsAutomatic)
+        if (!currentWeaponSO.IsAutomatic)
         {
             starterAssetsInputs.ShootInput(false);
         }
@@ -63,15 +92,19 @@ public class ActiveWeapon : MonoBehaviour
 
     void HandleZoom()
     {
-        if (!weaponSO.CanZoom) return;
+        if (!currentWeaponSO.CanZoom) return;
 
         if (starterAssetsInputs.zoom)
         {
-            Debug.Log("Zooming in");
+            playerFollowCamera.Lens.FieldOfView = currentWeaponSO.ZoomAmount;
+            zoomVignette.SetActive(true);
+            firstPersonController.ChangeRotationSpeed(currentWeaponSO.RotationSpeed);
         }
         else
         {
-            Debug.Log("Zooming out");
+            playerFollowCamera.Lens.FieldOfView = defaultFOV;
+            zoomVignette.SetActive(false);
+            firstPersonController.ChangeRotationSpeed(defaultRotationSpeed);
         }
     }
 }

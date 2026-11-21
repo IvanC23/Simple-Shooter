@@ -1,18 +1,24 @@
 using UnityEngine;
 
-public class WeaponPickup : MonoBehaviour
+public abstract class Pickup : MonoBehaviour
 {
-    [SerializeField] private WeaponSO weaponSO;
-
+    [SerializeField] private float rotationSpeed = 100f;
     const string PLAYER_STRING = "Player";
+
+    void Update()
+    {
+        transform.Rotate(Vector3.up * rotationSpeed * Time.deltaTime);
+    }
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag(PLAYER_STRING))
         {
             ActiveWeapon activeWeapon = other.GetComponentInChildren<ActiveWeapon>();
-            activeWeapon.SwitchWeapon(weaponSO);
+            OnPickup(activeWeapon);
             Destroy(this.gameObject);
         }
     }
+
+    protected abstract void OnPickup(ActiveWeapon activeWeapon);
 }
