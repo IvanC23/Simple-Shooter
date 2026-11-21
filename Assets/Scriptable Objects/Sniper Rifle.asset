@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13d3f1df257226d43913948fbbb3833b, type: 3}
+  m_Name: Sniper Rifle
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
+  WeaponPrefab: {fileID: 5549726712730690378, guid: 08c9a4e167fae9544a6dd9a8cd934e48, type: 3}
+  Damage: 5
+  FireRate: 1
+  HitVFXPrefab: {fileID: 1813079227705089200, guid: ce3a0403d6303fa419a7894f173914a9, type: 3}
+  IsAutomatic: 0
+  CanZoom: 1

@@ -1,42 +1,20 @@
 using UnityEngine;
-using StarterAssets;
+
 public class Weapon : MonoBehaviour
 {
-    [SerializeField] private GameObject hitVFXPrefab;
-    [SerializeField] private Animator animator;
     [SerializeField] private ParticleSystem muzzleFlash;
-    [SerializeField] private int damageAmount = 1;
-    StarterAssetsInputs starterAssetsInputs;
 
-    const string SHOOT_STRING = "Shoot";
-
-    void Awake()
+    public void Shoot(WeaponSO weaponSO)
     {
-        starterAssetsInputs = GetComponentInParent<StarterAssetsInputs>();
-    }
-
-    void Update()
-    {
-        HandleShoot();
-    }
-
-    private void HandleShoot()
-    {
-        if (!starterAssetsInputs.shoot)
-            return;
+        RaycastHit hit;
 
         muzzleFlash.Play();
-        animator.Play(SHOOT_STRING, 0, 0f);
-        starterAssetsInputs.ShootInput(false);
-
-        RaycastHit hit;
 
         if (Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, Mathf.Infinity))
         {
             EnemyHealth enemyHealth = hit.collider.GetComponent<EnemyHealth>();
-            enemyHealth?.TakeDamage(damageAmount);
-
-            Instantiate(hitVFXPrefab, hit.point, Quaternion.LookRotation(hit.normal));
+            enemyHealth?.TakeDamage(weaponSO.Damage);
+            Instantiate(weaponSO.HitVFXPrefab, hit.point, Quaternion.LookRotation(hit.normal));
         }
     }
 }

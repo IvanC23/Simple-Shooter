@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13d3f1df257226d43913948fbbb3833b, type: 3}
+  m_Name: Machine Gun
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
+  WeaponPrefab: {fileID: 5241893862910334454, guid: 687538fb3c46c7f4c93aae5df9cf6cb1, type: 3}
+  Damage: 1
+  FireRate: 0.2
+  HitVFXPrefab: {fileID: 1813079227705089200, guid: ce3a0403d6303fa419a7894f173914a9, type: 3}
+  IsAutomatic: 1
