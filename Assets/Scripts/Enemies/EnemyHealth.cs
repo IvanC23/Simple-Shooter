@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] private int startingHealth = 3;
+    [SerializeField] private GameObject robotExplosionVFX;
 
     private int currentHealth;
 
@@ -23,6 +24,12 @@ public class EnemyHealth : MonoBehaviour
 
     private void Die()
     {
+        Instantiate(robotExplosionVFX, transform.position, Quaternion.identity);
         Destroy(this.gameObject);
+    }
+
+    public void SelfDestruct()
+    {
+        Die();
     }
 }

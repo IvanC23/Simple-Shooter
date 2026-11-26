@@ -6,6 +6,7 @@ public class ActiveWeapon : MonoBehaviour
 {
     [SerializeField] private WeaponSO startingWeapon;
     [SerializeField] private CinemachineCamera playerFollowCamera;
+    [SerializeField] private Camera weaponCamera;
     [SerializeField] private GameObject zoomVignette;
     [SerializeField] private TMP_Text ammoText;
     private Animator animator;
@@ -46,7 +47,7 @@ public class ActiveWeapon : MonoBehaviour
     {
         currentAmmo += amount;
 
-        if(currentAmmo > currentWeaponSO.MagazineSize)
+        if (currentAmmo > currentWeaponSO.MagazineSize)
         {
             currentAmmo = currentWeaponSO.MagazineSize;
         }
@@ -97,12 +98,14 @@ public class ActiveWeapon : MonoBehaviour
         if (starterAssetsInputs.zoom)
         {
             playerFollowCamera.Lens.FieldOfView = currentWeaponSO.ZoomAmount;
+            weaponCamera.fieldOfView = currentWeaponSO.ZoomAmount;
             zoomVignette.SetActive(true);
             firstPersonController.ChangeRotationSpeed(currentWeaponSO.RotationSpeed);
         }
         else
         {
             playerFollowCamera.Lens.FieldOfView = defaultFOV;
+            weaponCamera.fieldOfView = defaultFOV;
             zoomVignette.SetActive(false);
             firstPersonController.ChangeRotationSpeed(defaultRotationSpeed);
         }

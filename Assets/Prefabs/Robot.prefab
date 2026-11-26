@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3619270788176197157}
   - component: {fileID: 7142993204685851774}
   - component: {fileID: 2269240991059792532}
+  - component: {fileID: 5016133312544279713}
   m_Layer: 6
   m_Name: Robot
   m_TagString: Untagged
@@ -62,6 +63,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   startingHealth: 3
+  robotExplosionVFX: {fileID: 5582952883812107330, guid: a5050a9ebe298b8488e327e74f84c681, type: 3}
 --- !u!195 &3619270788176197157
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -129,6 +131,29 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!136 &5016133312544279713
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 93216131011898108}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1536087890407082717
 GameObject:
   m_ObjectHideFlags: 0
