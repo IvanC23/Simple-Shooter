@@ -4841,7 +4841,7 @@ GameObject:
   - component: {fileID: 2641594874258860383}
   - component: {fileID: 4218990290260710984}
   m_Layer: 0
-  m_Name: Robot Explosion VFX
+  m_Name: Explosion VFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9550,3 +9550,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Explosion
   explosionRadius: 1.5
+  DamageAmount: 3
