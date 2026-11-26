@@ -9,7 +9,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private CinemachineCamera deathVirtualCamera;
     [SerializeField] private Transform weaponCamera;
     [SerializeField] private Image[] shieldBars;
-
+    [SerializeField] private GameObject gameOverContainer;
     private int currentHealth;
     int gameOverVirtualCameraPriority = 20;
 
@@ -26,10 +26,16 @@ public class PlayerHealth : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            weaponCamera.parent = null;
-            deathVirtualCamera.Priority = gameOverVirtualCameraPriority;
-            Destroy(this.gameObject);
+            Die();
         }
+    }
+
+    void Die()
+    {
+        weaponCamera.parent = null;
+        deathVirtualCamera.Priority = gameOverVirtualCameraPriority;
+        gameOverContainer.SetActive(true);
+        Destroy(this.gameObject);
     }
 
     void AdjustShieldUI()
