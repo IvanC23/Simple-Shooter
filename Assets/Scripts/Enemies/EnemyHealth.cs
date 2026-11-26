@@ -7,9 +7,17 @@ public class EnemyHealth : MonoBehaviour
 
     private int currentHealth;
 
+    GameManager gameManager;
+
     private void Awake()
     {
         currentHealth = startingHealth;
+    }
+
+    void Start()
+    {
+        gameManager = FindAnyObjectByType<GameManager>();
+        gameManager.AdjustEnemiesLeftUI(1);
     }
 
     public void TakeDamage(int amount)
@@ -25,6 +33,7 @@ public class EnemyHealth : MonoBehaviour
     private void Die()
     {
         Instantiate(robotExplosionVFX, transform.position, Quaternion.identity);
+        gameManager.AdjustEnemiesLeftUI(-1);
         Destroy(this.gameObject);
     }
 
